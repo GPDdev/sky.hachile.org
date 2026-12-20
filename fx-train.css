@@ -9,9 +9,20 @@
   left: 0;
   top: 0;
   transform-origin: 0 0;
+  filter: saturate(.84) contrast(.96) drop-shadow(0 .65px .55px #25392f66);
+}
+.rail-car::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background-image: url("pony-train.png");
   background-repeat: no-repeat;
-  filter: saturate(.84) contrast(.96) drop-shadow(0 .65px .55px #25392f66);
+  background-position: var(--slice-origin);
+  background-size: var(--sheet-width) auto;
+}
+/* Select the left-facing side of the printed sprite once at departure. */
+.rail-trip[data-heading="left"] .rail-car::before {
+  rotate: y 180deg;
 }
 .rail-steam {
   position: absolute;

@@ -1,81 +1,34 @@
-@font-face {
-  font-family: "Equestria Display";
-  src: url("Equestria-4.otf") format("opentype");
-  font-display: swap;
+.mobile { overflow-y: auto; background: linear-gradient(#5088bb35,#343361 300px), url("background.png") top center / auto 355px no-repeat, #343361; }
+.mobile .atlas { position: relative; overflow: visible; padding: 95px 14px max(40px,env(safe-area-inset-bottom)); }
+.mobile .map-viewport { display: none; }
+.mobile .masthead, .mobile .player, .mobile .credits {
+  position: static; margin: 0 auto 18px; width: min(100%,510px);
 }
-
-:root { color-scheme: dark; font-family: Arial, "Microsoft YaHei", sans-serif; }
-* { box-sizing: border-box; }
-html { min-height: 100%; background: #102b52; }
-body {
-  min-height: 100svh;
-  margin: 0;
-  color: white;
-  background:
-    linear-gradient(180deg, rgba(7, 24, 55, .18), #0b2247 37rem),
-    url("background.png") 40% top / auto 42rem no-repeat;
+.mobile .masthead img { display: block; }
+.mobile .masthead { padding: 13px 12px 13px 7px; }
+.mobile .masthead h1 { font-size: clamp(17px,4.8vw,25px); }
+.mobile .hint { font-size: 13px; }
+.mobile .language { top: max(14px,env(safe-area-inset-top)); }
+.mobile .routes { display: grid; gap: 10px; width: min(100%,510px); margin: 0 auto 16px; }
+.route { width: 100%; justify-content: start; gap: 14px; padding: 9px; background: var(--paper); border: 2px solid var(--gold); border-radius: 44px 20px 20px 44px; }
+.route .cameo {
+  width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; background-image: url("background.png"); background-size: 1171.2px 732px;
+  box-shadow: 0 0 0 2px #c49052, inset 0 1px 6px #16143875;
 }
-a { color: inherit; }
-button { color: inherit; font: inherit; }
-
-.hero { position: relative; min-height: 25rem; padding: 5.7rem 1.25rem 2rem; text-shadow: 0 2px 12px #061b3d; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 20, 49, .2), rgba(11, 34, 71, .92)); }
-.language { position: absolute; top: 1rem; right: 1rem; padding: .65rem .85rem; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; background: rgba(7,28,66,.78); text-decoration: none; }
-.language b { color: #ffe17c; }
-.eyebrow { margin: 0 0 .6rem; color: #ffe17c; font-size: .68rem; font-weight: 700; letter-spacing: .18em; }
-.hero h1 { max-width: 21rem; margin: 0; font: 500 clamp(2.35rem, 13vw, 4rem)/.95 "Equestria Display", Georgia, serif; letter-spacing: .03em; }
-.hero > p:last-child { max-width: 20rem; margin: 1rem 0 0; color: rgba(255,255,255,.8); font-size: .86rem; line-height: 1.6; }
-
-main { position: relative; z-index: 1; max-width: 34rem; margin: -2.5rem auto 0; padding: 0 1rem 2rem; }
-.routes { display: grid; gap: .7rem; }
-.route { border: 1px solid rgba(255,255,255,.24); border-radius: .35rem 1.15rem .35rem 1.15rem; background: linear-gradient(135deg, rgba(17,54,102,.95), rgba(20,66,114,.8)); box-shadow: 0 .7rem 1.8rem rgba(2,13,33,.22); overflow: hidden; }
-a.route, .route summary { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: .8rem; min-height: 5rem; padding: 1rem; text-decoration: none; }
-.route summary { cursor: pointer; list-style: none; }
-.route summary::-webkit-details-marker { display: none; }
-.number { color: #ffe17c; font: 700 .68rem/1 monospace; }
-.route span:nth-child(2) { display: grid; gap: .24rem; min-width: 0; }
-.route span > b { font: 500 1.45rem/1 "Equestria Display", Georgia, serif; letter-spacing: .025em; }
-:lang(zh) .route span > b, :lang(zh) .profile-copy .profile-lead { font-family: Arial, "Microsoft YaHei", sans-serif; }
-.route small { color: rgba(255,255,255,.68); font-size: .72rem; }
-.route i { color: #ffe17c; font-size: 1.25rem; font-style: normal; }
-.featured { border-color: rgba(255,225,124,.68); }
-.route-body { display: grid; gap: .55rem; padding: 0 1rem 1rem 4rem; }
-.route-body p { margin: 0 0 .2rem; color: #ffe17c; font-size: .68rem; letter-spacing: .08em; }
-.profile-copy { padding-left: 1rem; }
-.profile-copy p { margin: 0; color: rgba(255,255,255,.78); font-size: .8rem; line-height: 1.75; letter-spacing: 0; }
-.profile-copy .profile-lead { color: #ffe17c; font: 500 1rem/1.4 "Equestria Display", Georgia, serif; letter-spacing: .04em; }
-html[lang="en"] :is(.hero h1, .route span > b, .profile-copy .profile-lead) { font-weight: 400; font-synthesis: none; }
-.route-body button, .route-body > a { display: flex; justify-content: space-between; gap: .7rem; width: 100%; padding: .7rem; border: 1px solid rgba(255,255,255,.16); border-radius: .45rem; background: rgba(255,255,255,.06); text-align: left; text-decoration: none; }
-.route-body button b, .route-body > a b { flex: 0 0 auto; color: #ffe17c; font: .68rem/1.4 monospace; }
-.route-body button span { font-size: .73rem; line-height: 1.4; }
-.friends { display: grid; gap: .35rem; margin-top: .25rem; }
-.friends a { color: rgba(255,255,255,.8); font-size: .75rem; text-underline-offset: .2rem; }
-
-.single-player { margin-top: 1.3rem; padding: .75rem; border: 1px solid rgba(255,255,255,.35); border-radius: .35rem 1.15rem .35rem 1.15rem; background: rgba(5,24,58,.94); box-shadow: 0 .7rem 1.8rem rgba(2,13,33,.22); }
-.single-player strong { display: block; margin-bottom: .5rem; color: #ffe17c; font-size: .8rem; }
-.single-player iframe { display: block; width: 100%; height: 120px; border: 0; background: #fff; }
-.single-player a { display: block; padding-top: .5rem; color: rgba(255,255,255,.78); font-size: .72rem; text-align: right; text-decoration: none; }
-
-.privacy { margin-top: 1.6rem; padding: 1rem; border-top: 1px solid rgba(255,255,255,.2); color: rgba(255,255,255,.66); font-size: .75rem; line-height: 1.7; }
-.privacy summary { color: white; cursor: pointer; }
-.privacy a { color: #ffe17c; }
-.music-links { position: fixed; z-index: 10; right: 1rem; bottom: 1rem; width: min(20rem, calc(100vw - 2rem)); max-height: calc(100svh - 2rem); overflow-y: auto; border: 1px solid rgba(255,255,255,.45); border-radius: .35rem 1rem .35rem 1rem; background: rgba(5,24,58,.96); box-shadow: 0 .8rem 2rem rgba(0,0,0,.35); }
-.music-links summary { display: flex; align-items: center; gap: .5rem; padding: .75rem 1rem; list-style: none; cursor: pointer; font-size: .85rem; }
-.music-links summary::-webkit-details-marker { display: none; }
-.music-links summary span:first-child, .music-links summary span:last-child { color: #ffe17c; }
-.music-links summary span:first-child { font-size: 1.2rem; }
-.music-links summary span:last-child { margin-left: auto; }
-.music-links[open] summary { border-bottom: 1px solid rgba(255,255,255,.2); }
-.music-links p { margin: .75rem 1rem .5rem; color: rgba(255,255,255,.7); font-size: .7rem; line-height: 1.4; }
-.music-links ol { margin: 0; padding: 0 1rem .75rem 2.4rem; }
-.music-links li { padding: .25rem 0; font-size: .78rem; }
-.music-links li a { display: block; padding: .2rem 0; text-decoration: none; }
-.music-links li a:focus-visible { color: #ffe17c; }
-.music-links small { display: block; color: rgba(255,255,255,.58); font-size: .65rem; }
-footer { padding: 0 1rem 2rem; color: rgba(255,255,255,.55); font-size: .7rem; text-align: center; }
-footer a { color: white; }
-.toast { position: fixed; z-index: 10; left: 50%; bottom: 1.2rem; padding: .7rem 1rem; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; background: rgba(5,24,58,.96); font-size: .78rem; opacity: 0; pointer-events: none; transform: translate(-50%, .7rem); transition: .2s; }
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-@media (min-width: 700px) { body { background-size: cover; } }
-@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; } }
+.route b { font: 400 21px/1.1 var(--title); }
+.route small { display: block; margin-top: 4px; color: #685272; font-size: 13px; }
+.route::after { content: "↗"; color: #805798; font-size: 21px; margin-left: auto; padding-right: 10px; }
+button.route::after { content: "›"; font-size: 30px; }
+.mobile .credits { justify-content: center; flex-wrap: wrap; }
+.mobile .player { max-width: 374px; }
+@media (max-width: 600px) {
+  .sheet { max-height: 90dvh; }
+  .sheet-head { padding: 19px 56px 18px 19px; }
+  .sheet-head::before { display: none; }
+  .sheet-body { padding: 20px 14px; }
+  .groups { grid-template-columns: 1fr; }
+  .contact-grid :is(a,button) { flex-wrap: wrap; padding: 11px; }
+  .contact-grid i { display: none; }
+  body:not(.mobile) .masthead { display: none; }
+  body:not(.mobile) .credits { right: 10px; top: 76px; bottom: auto; }
+}

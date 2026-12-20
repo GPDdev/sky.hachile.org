@@ -1,15 +1,35 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { carPose, clampPan, fitCoverScale, languageForPath, mobileRoute, normalizeLanguage, RAIL_ROUTES, TRAIN_SLICES, translatedText } from "./app.js";
+import { clampPan, fitCoverScale } from "./app.js";
+import { carPose, RAIL_ROUTES, TRAIN_SLICES } from "./train.js";
+import { destinations, geography, languages, languageForPath, local, mobileRoute, normalizeLanguage, routeFor } from "./places.js";
+import { privacy } from "./copy.js";
 
-test("language helpers always return a complete supported translation", () => {
-  const copy = { zh: "中心城", en: "Canterlot" };
-  assert.equal(normalizeLanguage("en"), "en");
-  assert.equal(normalizeLanguage("fr"), "zh");
-  assert.equal(translatedText(copy, "zh"), "中心城");
-  assert.equal(translatedText(copy, "en"), "Canterlot");
-  assert.equal(translatedText(copy, "fr"), "中心城");
+test("the eight language routes and pocket guides agree", () => {
+  assert.deepEqual(Object.keys(languages), ["zh","fz","en","ja","ko","de","fr","it"]);
+  assert.equal(normalizeLanguage("unknown"), "zh");
+  for (const lang of Object.keys(languages)) {
+    const path = routeFor(lang, false), mobile = routeFor(lang, true);
+    assert.equal(languageForPath(path), lang);
+    assert.equal(languageForPath(mobile), lang);
+    assert.equal(mobileRoute(path, true), mobile);
+    assert.equal(mobileRoute(mobile, true), null);
+    assert.equal(privacy[lang].length, 4);
+    for (const place of destinations) {
+      assert.ok(local(place[4], lang));
+      assert.ok(local(place[5], lang));
+    }
+    assert.ok(geography.every(row => local(row[5], lang)));
+  }
+});
+
+test("map legend has 12 unique actions and 44 landmarks inside the current artwork", () => {
+  assert.equal(new Set(destinations.map(site => site[0])).size, 12);
+  assert.equal(new Set(geography.map(row => row[5])).size, 44);
+  for (const [x,y,w] of [...geography, ...destinations.map(site => site[3])]) {
+    assert.ok(x-w/2 >= 0 && x+w/2 <= 1920 && y>0 && y<1200);
+  }
 });
 
 test("English has its own route", () => {
@@ -52,7 +72,11 @@ test("the new background, supplied boat, and three original wave shapes are depl
   assert.match(app, /\[1412, 491, 54, 29\], \[1513, 607, 63, 31\], \[1455, 964, 56, 31\]/);
   assert.doesNotMatch(app, /map-artwork|map-waves|movingWaves/);
   const workflow = readFileSync(new URL("./.github/workflows/pages.yml", import.meta.url), "utf8");
-  assert.match(workflow, /background\.png boat\.jpg newnewmap\.png/);
+  assert.match(workflow, /node build\.mjs/);
+  const build = readFileSync(new URL("./build.mjs", import.meta.url), "utf8");
+  for (const asset of ["background.png", "boat.jpg", "newnewmap.png", "Equestria-4.otf", "music.js", "train.js", "sky-effects.js"]) {
+    assert.ok(build.includes(asset));
+  }
 });
 
 test("the locomotive and five trailing cars are separate ordered sprite sections", () => {
@@ -62,11 +86,14 @@ test("the locomotive and five trailing cars are separate ordered sprite sections
   }
 });
 
-test("cars follow both wheel contacts and stay upright in either direction", () => {
+test("cars rotate rigidly on every slope, including vertical track", () => {
   for (const [dx, dy] of [[9, 0], [-9, 0], [-3, 7], [0, -7]]) {
-    const { x, y, a, b, d } = carPose({ x: 10 + dx, y: 20 + dy }, { x: 10, y: 20 }, Math.sign(dx) || 1);
+    const { x, y, a, b, c, d } = carPose({ x: 10 + dx, y: 20 + dy }, { x: 10, y: 20 }, Math.sign(dx) || 1);
     assert.deepEqual([x, y], [10 + dx / 2, 20 + dy / 2]);
     assert.ok(Math.abs(a * dy - b * dx) < 1e-6);
-    assert.ok(d > 0, "chimney should project above the wheel line");
+    assert.ok(Math.abs(a*a + b*b - 1) < 1e-9);
+    assert.ok(Math.abs(c*c + d*d - 1) < 1e-9);
+    assert.ok(Math.abs(a*c + b*d) < 1e-9);
+    assert.ok(Math.abs(a*d - b*c - 1) < 1e-9);
   }
 });

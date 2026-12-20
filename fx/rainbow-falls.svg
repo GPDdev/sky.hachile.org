@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="930 170 140 140" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="glaze" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="white" stop-opacity=".15"/><stop offset=".26" stop-color="#ffffde" stop-opacity=".62"/>
+      <stop offset=".77" stop-color="#affbff" stop-opacity=".52"/><stop offset="1" stop-color="white" stop-opacity=".06"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#glaze)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="3 10">
+    <path d="M959.8 215.8q.7 8 .5 15l-.2 9.7 M1007.5 191.8l-.7 21.2 M1007.8 221l.4 21.9 M969.1 253q-.4 14-.5 32.2 M1002.2 256.2l-.3 11.5 1.9 4.2 .3 22.5">
+      <animate attributeName="stroke-dashoffset" from="13" to="0" dur="1.55s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g fill="none" stroke="#e1ffff" stroke-opacity=".43" stroke-linecap="round" stroke-width=".74" stroke-dasharray="1.7 15">
+    <path d="M962.2 217l.2 23 M1010.3 194l-.2 18.3 M1010.5 223v20 M973.7 257l-.7 26.9 M1006.9 273l.3 23.3">
+      <animate attributeName="stroke-dashoffset" from="0" to="-16.7" dur="1.35s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <path fill="none" stroke="#ffffea" stroke-opacity=".4" stroke-width="1" stroke-linecap="round"
+        d="M961.7 206q5.8-23.2 35.5-22.5" stroke-dasharray="4 43">
+    <animate attributeName="stroke-dashoffset" from="-47" to="0" dur="5s" repeatCount="indefinite"/>
+  </path>
+</svg>

@@ -6,188 +6,68 @@
   <meta name="theme-color" content="#162f69">
   <meta name="description" content="Skyblue Mornbreeze 的小马身份地图。沿着小马国的城市，探索我的网站、社群、作品和联系方式。">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://site.hachile.org/guide/embed-v1.js; frame-src https://site.hachile.org/guide/ https://bandcamp.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self' https://site.hachile.org/guide/embed-v1.js https://www.youtube.com https://s.ytimg.com; frame-src https://site.hachile.org/guide/ https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'">
   <title>Welcome to my Wonderland</title>
   <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="preload" href="/Equestria-4.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="/fx/atlas.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mobile.css">
   <link rel="stylesheet" href="/fx-water.css">
   <link rel="stylesheet" href="/fx-air-sea.css">
   <link rel="stylesheet" href="/fx-train.css">
 </head>
 <body>
-  <main class="atlas" aria-label="Skyblue 的小马国导航地图">
-    <div class="map-viewport" tabindex="0" role="application" aria-label="可缩放、可拖动的小马国地图">
-      <div class="map-world" role="img" aria-label="小马国地图，标出了通往 Skyblue 各类信息的城市">
-      <div class="map-ambience" aria-hidden="true">
-        <span class="drifting-cloud cloud-west"></span>
-        <span class="drifting-cloud cloud-east"></span>
-        <span class="bobbing-boat boat-east"></span>
-        <span class="bobbing-boat boat-south"></span>
-        <div class="neighagra-falls"></div>
-        <div class="volcano-smoke"></div>
-      </div>
-      <a class="place place-canterlot" href="https://home.hachile.org/" aria-label="Canterlot 中心城：网站交通枢纽">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="坎特洛特" data-en="Canterlot">坎特洛特</strong>
-          <span data-zh="网站交通枢纽" data-en="Gateway to all my sites">网站交通枢纽</span>
-          <em data-zh="进入 Hachile →" data-en="Enter Hachile →">进入 Hachile →</em>
-        </span>
-      </a>
-
-      <button class="place place-ponyville" type="button" data-dialog="ponyville-dialog" aria-label="Ponyville 小马谷：社群与友链">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="小马谷" data-en="Ponyville">小马谷</strong>
-          <span data-zh="QQ群与友链" data-en="Communities & friends">QQ群与友链</span>
-          <em data-zh="打开名册 →" data-en="Open the directory →">打开名册 →</em>
-        </span>
-      </button>
-
-      <a class="place place-manehattan" href="https://dev.hachile.org" aria-label="Manehattan 马哈顿：开发作品">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="马哈顿" data-en="Manehattan">马哈顿</strong>
-          <span data-zh="开发作品与实验" data-en="Projects & experiments">开发作品与实验</span>
-          <em data-zh="前往开发港 →" data-en="Visit the dev harbor →">前往开发港 →</em>
-        </span>
-      </a>
-
-      <button class="place place-cloudsdale place-featured" type="button" data-dialog="cloudsdale-dialog" aria-label="Cloudsdale 云中城：我的主要简介">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="云中城" data-en="Cloudsdale">云中城</strong>
-          <span data-zh="我的主要简介" data-en="My main profile">我的主要简介</span>
-          <em data-zh="阅读简介 →" data-en="Read my profile →">阅读简介 →</em>
-        </span>
-      </button>
-
-      <button class="place place-vanhoover" type="button" data-dialog="vanhoover-dialog" aria-label="Vanhoover 温蹄华：我的联系方式">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="温蹄华" data-en="Vanhoover">温蹄华</strong>
-          <span data-zh="我的联系方式" data-en="My contacts">我的联系方式</span>
-          <em data-zh="展开联系方式 →" data-en="Open contacts →">展开联系方式 →</em>
-        </span>
-      </button>
-
-      <a class="place place-ruins" href="https://blog.hachile.org" aria-label="Castle of the Two Sisters：我的博客">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="两姐妹城堡" data-en="Castle of the Two Sisters">两姐妹城堡</strong>
-          <span data-zh="我的博客" data-en="My blog">我的博客</span>
-          <em data-zh="前往博客 →" data-en="Visit the blog →">前往博客 →</em>
-        </span>
-      </a>
-
-      <a class="place place-applewood" href="https://gallery.hachile.org" aria-label="Applewood 苹果坞：我的画廊">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="苹果坞" data-en="Applewood">苹果坞</strong>
-          <span data-zh="我的画廊" data-en="My gallery">我的画廊</span>
-          <em data-zh="前往画廊 →" data-en="Visit the gallery →">前往画廊 →</em>
-        </span>
-      </a>
-
-      <a class="place place-baltimare" href="https://tools.hachile.org/" aria-label="Baltimare 巴尔的马：我的工具箱">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="巴尔的马" data-en="Baltimare">巴尔的马</strong>
-          <span data-zh="我的工具箱" data-en="My toolbox">我的工具箱</span>
-          <em data-zh="打开工具箱 →" data-en="Open the toolbox →">打开工具箱 →</em>
-        </span>
-      </a>
-
-      <a class="place place-forbidden-jungle" href="https://bronymap.hachile.org" aria-label="Forbidden Jungle 探险丛林：寻找附近的小马迷">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="探险丛林" data-en="Forbidden Jungle">探险丛林</strong>
-          <span data-zh="寻找附近的小马迷" data-en="Find nearby bronies">寻找附近的小马迷</span>
-          <em data-zh="打开 Bronymap →" data-en="Open Bronymap →">打开 Bronymap →</em>
-        </span>
-      </a>
-
-      <a class="place place-crystal-empire" href="https://ponylonia.hachile.org/" aria-label="Crystal Empire 水晶城：Ponylonia 机器马项目">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="水晶城" data-en="Crystal Empire">水晶城</strong>
-          <span data-zh="Ponylonia 机器马项目" data-en="Ponylonia robot pony project">Ponylonia 机器马项目</span>
-          <em data-zh="前往 Ponylonia →" data-en="Visit Ponylonia →">前往 Ponylonia →</em>
-        </span>
-      </a>
-
-      <a class="place place-griffonstone" href="https://site.hachile.org/" aria-label="Griffonstone 狮鹫岩：Hachile 站点目录">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="狮鹫岩" data-en="Griffonstone">狮鹫岩</strong>
-          <span data-zh="Hachile 站点目录" data-en="Hachile site directory">Hachile 站点目录</span>
-          <em data-zh="浏览站点 →" data-en="Browse sites →">浏览站点 →</em>
-        </span>
-      </a>
-
-      <a class="place place-appleloosa" href="https://old.hachile.org/skyblue/" aria-label="Appleloosa 苹果鲁萨：旧版小马主页">
-        <span class="place-glow" aria-hidden="true"></span>
-        <span class="place-dot" aria-hidden="true"></span>
-        <span class="place-card">
-          <strong data-zh="苹果鲁萨" data-en="Appleloosa">苹果鲁萨</strong>
-          <span data-zh="旧版小马主页" data-en="Old pony homepage">旧版小马主页</span>
-          <em data-zh="回望旧站 →" data-en="Visit the old site →">回望旧站 →</em>
-        </span>
-      </a>
+  <main class="atlas">
+    <div class="map-viewport" tabindex="0" role="region">
+      <div class="map-world">
+        <div class="map-ambience" aria-hidden="true">
+          <span class="bobbing-boat boat-east"></span>
+          <span class="bobbing-boat boat-south"></span>
+          <div class="neighagra-falls"></div>
+          <div class="volcano-smoke"></div>
+        </div>
+        <svg class="lettering" viewBox="0 0 1920 1200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="light">
+              <stop offset="0" stop-color="#fffda4" stop-opacity=".6"/>
+              <stop offset=".65" stop-color="#ffed77" stop-opacity=".4"/>
+              <stop offset="1" stop-color="#ffe488" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+        </svg>
       </div>
     </div>
 
     <header class="masthead">
-      <h1 data-zh="Welcome to my Wonderland" data-en="Welcome to my Wonderland">Welcome to my Wonderland</h1>
-      <span data-zh="滚动鼠标滚轮缩放，拖动地图探索" data-en="Scroll to zoom · drag to explore">滚动鼠标滚轮缩放，拖动地图探索</span>
+      <img src="/fx/crest.svg" width="74" height="68" alt="">
+      <div><h1>Welcome to my Wonderland</h1><p class="hint"></p></div>
     </header>
-
-    <button class="language" type="button" aria-label="Switch to English">
-      <span class="language-current">中</span><span aria-hidden="true"> / </span><span class="language-next">EN</span>
-    </button>
-
-    <details class="music-links">
-      <summary><span aria-hidden="true">♫</span><span data-zh="听点音乐" data-en="Listen to music">听点音乐</span><span aria-hidden="true">↗</span></summary>
-      <p data-zh="前往音乐人的 Bandcamp 页面播放；本站不托管音频。" data-en="Listen on the artists' Bandcamp pages; no audio is hosted here.">前往音乐人的 Bandcamp 页面播放；本站不托管音频。</p>
-      <ol>
-        <li><a href="https://neighsayer.bandcamp.com/track/equestrias-finest-2" target="_blank" rel="noopener noreferrer">Equestria's Finest<small>Neighsayer</small></a></li>
-        <li><a href="https://turquoisesplash.bandcamp.com/track/walking-with-shadows-feat-fritzybeat-4everfreebrony" target="_blank" rel="noopener noreferrer">Walking With Shadows<small>Turquoise Splash · FritzyBeat · 4everfreebrony</small></a></li>
-        <li><a href="https://poniesatdawn.bandcamp.com/track/where-we-belong" target="_blank" rel="noopener noreferrer">Where We Belong<small>Turquoise Splash · John Kenza</small></a></li>
-        <li><a href="https://soundoftheaviators.bandcamp.com/track/loyalty-aviators-remix" target="_blank" rel="noopener noreferrer">Loyalty (Aviators Remix)<small>AcousticBrony · MandoPony · Aviators</small></a></li>
-        <li><a href="https://forestrain.bandcamp.com/album/a-summer-in-the-stars" target="_blank" rel="noopener noreferrer">A Summer in the Stars<small>Forest Rain</small></a></li>
-      </ol>
+    <details class="language">
+      <summary>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+        </svg>
+        <span></span>
+        <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </summary>
+      <nav></nav>
     </details>
-
-    <aside class="single-player" aria-label="Equestria's Finest · Bandcamp">
-      <strong data-zh="点按播放 · Equestria's Finest" data-en="Press play · Equestria's Finest">点按播放 · Equestria's Finest</strong>
-      <iframe title="Equestria's Finest by Neighsayer on Bandcamp" src="https://bandcamp.com/EmbeddedPlayer/v=2/track=1923097646/size=large/tracklist=false/artwork=small/" loading="lazy" referrerpolicy="no-referrer"></iframe>
-      <a href="https://neighsayer.bandcamp.com/track/equestrias-finest-2" target="_blank" rel="noopener noreferrer" data-zh="在 Bandcamp 查看 ↗" data-en="View on Bandcamp ↗">在 Bandcamp 查看 ↗</a>
-    </aside>
-
+    <nav class="routes"></nav>
+    <div class="player"></div>
     <footer class="credits">
       <span>Powered by <a href="https://github.com/GPDdev">GPDdev</a></span>
-      <button type="button" data-dialog="privacy-dialog" data-zh="隐私政策" data-en="Privacy">隐私政策</button>
+      <button type="button" data-dialog="privacy-dialog" data-word="privacy"></button>
     </footer>
   </main>
 
   <dialog id="ponyville-dialog" class="sheet">
     <div class="sheet-head">
-      <div><span class="eyebrow">PONYVILLE · DIRECTORY</span><h2 data-zh="小马谷名册" data-en="Ponyville Directory">小马谷名册</h2><p data-zh="我建立或参与的小马社群，以及常来往的朋友。点击群号即可复制。" data-en="Pony communities I run or take part in, plus friendly places worth visiting. Click a QQ number to copy it.">我建立或参与的小马社群，以及常来往的朋友。点击群号即可复制。</p></div>
+      <div><span class="eyebrow">PONYVILLE</span><h2 data-zh="小马谷名册" data-en="Ponyville Directory">小马谷名册</h2><p data-zh="我建立或参与的小马社群，以及常来往的朋友。点击群号即可复制。" data-en="Pony communities I run or take part in, plus friendly places worth visiting. Click a QQ number to copy it.">我建立或参与的小马社群，以及常来往的朋友。点击群号即可复制。</p></div>
       <button class="close" type="button" data-close aria-label="关闭">×</button>
     </div>
     <div class="sheet-body">
-      <section aria-label="更多入口">
+      <section>
         <div class="directory friends">
           <a href="https://groups.hachile.org/"><span><b data-zh="查看更多群请访问" data-en="More groups at">查看更多群请访问</b><small>groups.hachile.org</small></span><i>↗</i></a>
           <a href="https://bot.hachile.org/"><span><b data-zh="查看我的 bot 请访问" data-en="See my bot at">查看我的 bot 请访问</b><small>bot.hachile.org</small></span><i>↗</i></a>
@@ -234,7 +114,7 @@
 
   <dialog id="cloudsdale-dialog" class="sheet profile-sheet">
     <div class="sheet-head">
-      <div><span class="eyebrow">CLOUDSDALE · PONSONA HOMEPAGE</span><h2>Pegasus Bluie</h2><p data-zh="住在上海的蓝色小天马 jushen智能" data-en="A blue pegasus living in Shanghai · jushen Intelligence">住在上海的蓝色小天马 jushen智能</p></div>
+      <div><span class="eyebrow">CLOUDSDALE</span><h2>Pegasus Bluie</h2><p data-zh="住在上海的蓝色小天马 jushen智能" data-en="A blue pegasus living in Shanghai · jushen Intelligence">住在上海的蓝色小天马 jushen智能</p></div>
       <button class="close" type="button" data-close aria-label="关闭">×</button>
     </div>
     <div class="sheet-body prose profile-copy">
@@ -250,7 +130,7 @@
 
   <dialog id="vanhoover-dialog" class="sheet compact">
     <div class="sheet-head">
-      <div><span class="eyebrow">VANHOOVER · CONTACT</span><h2 data-zh="我的联系方式" data-en="My contacts">我的联系方式</h2><p data-zh="Skyblue Mornbreeze · 天蓝晨风 · 住在上海的蓝色小天马" data-en="Skyblue Mornbreeze · a blue pegasus currently living in Shanghai">Skyblue Mornbreeze · 天蓝晨风 · 住在上海的蓝色小天马</p></div>
+      <div><span class="eyebrow">VANHOOVER</span><h2 data-zh="我的联系方式" data-en="My contacts">我的联系方式</h2><p data-zh="Skyblue Mornbreeze · 天蓝晨风 · 住在上海的蓝色小天马" data-en="Skyblue Mornbreeze · a blue pegasus currently living in Shanghai">Skyblue Mornbreeze · 天蓝晨风 · 住在上海的蓝色小天马</p></div>
       <button class="close" type="button" data-close aria-label="关闭">×</button>
     </div>
     <div class="sheet-body contact-grid">
@@ -267,15 +147,17 @@
 
   <dialog id="privacy-dialog" class="sheet privacy-sheet">
     <div class="sheet-head">
-      <div><span class="eyebrow">PRIVACY</span><h2 data-zh="隐私政策" data-en="Privacy policy">隐私政策</h2></div>
+      <div><span class="eyebrow">Skyblue Mornbreeze</span><h2 data-word="privacy"></h2></div>
       <button class="close" type="button" data-close aria-label="关闭">×</button>
     </div>
     <div class="sheet-body prose">
-      <p><a href="https://site.hachile.org/terms/#works" lang="zh-CN">作品与隐私说明</a> / <a href="https://site.hachile.org/terms/en/#works" lang="en">Credits &amp; privacy</a></p>
-      <p data-zh="这是一个托管在 GitHub Pages 上的静态网站。本站自身不设置 Cookie，不使用分析脚本，也不收集、保存或处理访客的个人信息。" data-en="This is a static website hosted on GitHub Pages. The site itself sets no cookies, uses no analytics, and does not collect, store, or process visitors' personal information.">这是一个托管在 GitHub Pages 上的静态网站。本站自身不设置 Cookie，不使用分析脚本，也不收集、保存或处理访客的个人信息。</p>
-      <p><span data-zh="左下角的官方播放器由 Bandcamp 提供；加载时浏览器会连接 Bandcamp，其服务可能设置 Cookie 并处理访问数据。详见 " data-en="The official player in the bottom-left corner is provided by Bandcamp. Loading it connects your browser to Bandcamp, which may set cookies and process usage data. See ">左下角的官方播放器由 Bandcamp 提供；加载时浏览器会连接 Bandcamp，其服务可能设置 Cookie 并处理访问数据。详见 </span><a href="https://bandcamp.com/privacy" target="_blank" rel="noopener noreferrer">Bandcamp Privacy ↗</a></p>
-      <p data-zh="点击城市或外部链接后，目标网站可能适用自己的隐私政策。复制按钮只会把公开的账号或群号写入你的剪贴板。" data-en="When you follow a city or external link, the destination may apply its own privacy policy. Copy buttons only write the displayed public account or group number to your clipboard.">点击城市或外部链接后，目标网站可能适用自己的隐私政策。复制按钮只会把公开的账号或群号写入你的剪贴板。</p>
-      <p><span data-zh="地图图片版权归原作者及相关权利人所有，本页仅作导航展示。原图：" data-en="The map artwork remains the property of its creator and respective rights holders. It is used here as a navigation backdrop. Source: ">地图图片版权归原作者及相关权利人所有，本页仅作导航展示。原图：</span><a href="https://derpibooru.org/images/1067179" target="_blank" rel="noreferrer">Derpibooru #1067179 ↗</a></p>
+      <div class="policy"></div>
+      <nav class="references">
+        <a data-word="more" href="https://site.hachile.org/terms/#works"></a>
+        <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub ↗</a>
+        <a href="https://policies.google.com/privacy">Google / YouTube ↗</a>
+        <a href="https://derpibooru.org/images/1067179" target="_blank" rel="noreferrer"><span data-word="source"></span> #1067179 ↗</a>
+      </nav>
     </div>
   </dialog>
 

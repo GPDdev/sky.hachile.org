@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 76" fill="none">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fff9d5"/><stop offset=".5" stop-color="#faca73"/><stop offset="1" stop-color="#ffe8ac"/></linearGradient>
+    <linearGradient id="sky" x2=".5" y2="1"><stop stop-color="#324781"/><stop offset="1" stop-color="#8fa4d9"/></linearGradient>
+    <path id="wing" d="M23 51C13 52 8 49 7 44L14 44C6 42 3 38 2 32L18 36C10 32 7 27 7 20L30 34Z" fill="#fef5df" stroke="#b88049" stroke-linejoin="round"/>
+    <path id="star" d="M0-8 1.4-1.5 6 0 1.4 1.5 0 8 -1.4 1.5 -6 0 -1.4-1.5Z" fill="#fff0a7"/>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(86) scale(-1 1)"/>
+  <path d="M43 2 49 17 65 12 60 29 75 36 61 45 65 60 49 56 43 73 36 56 21 60 25 44 11 36 26 28 20 12 37 17Z" fill="url(#rim)" stroke="#b88049"/>
+  <circle cx="43" cy="37" r="23" fill="url(#sky)" stroke="#694776" stroke-width="2"/>
+  <circle cx="43" cy="37" r="21.5" stroke="#fff1ac"/>
+  <path d="M47 20A17 17 0 1 0 60 39 15 15 0 0 1 47 20" fill="url(#rim)"/>
+  <use href="#star" transform="translate(49 31)"/><use href="#star" transform="translate(55 24) scale(.45)"/>
+  <path d="M29 51C21 52 15 48 17 44 19 40 25 42 24 45 23 47 21 46 21 45 24 47 25 45 28 42 31 38 37 40 38 44 45 39 48 44 49 47Q61 51 68 44C66 56 45 50 36 52Z" fill="#fffdf2" stroke="#bd9355" stroke-width=".65"/>
+</svg>
