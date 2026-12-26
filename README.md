@@ -11,6 +11,8 @@ Skyblue Mornbreeze 的小马身份导航页。滚轮缩放，拖动地图，点�
 
 ## 本地预览
 
+联系方式来自根目录的 `index.html`。发布前核实链接实际指向的账号，并检查桌面和手机版的联系窗口。
+
 用 Node.js 24 生成 GitHub Pages 使用的静态文件。无需安装 npm 依赖。
 
 ```powershell
