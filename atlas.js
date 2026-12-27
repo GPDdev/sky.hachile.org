@@ -73,6 +73,12 @@ export function drawAtlas(lang, mobile) {
       continue;
     }
     svg("ellipse", { cx, cy, rx, ry, class:"region" }, action);
+    // Anchor the glints to the landmark, independent of the caption size.
+    const gleam = svg("g", { class: "gleam", "aria-hidden": "true" }, action);
+    const star = "M0 -11 Q1 -1 8 0 Q1 1 0 11 Q-1 1 -8 0 Q-1 -1 0 -11Z";
+    for (const side of [-1, 1]) {
+      svg("path", { d: star, transform: "translate(" + (cx + side * rx * .76) + " " + (cy - side * ry * .21) + ")" }, gleam);
+    }
     const label = svg("g", { transform: "translate(" + x + " " + y + ")" }, action);
     const lines = svg("g", { class: "caption" }, label);
     svg("rect", { x: -w/2-3, y: -26, width: w+6, height: 62, fill: "transparent" }, lines);

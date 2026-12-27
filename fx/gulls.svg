@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 155" preserveAspectRatio="none">
+  <!-- A short glide separates the two downstrokes. Keep the belly steady. -->
+  <defs>
+    <g id="gull" fill="#fffdf1" stroke="#43759a" stroke-width=".65" stroke-linejoin="round">
+      <path d="M-12-4Q-5-6 0 0Q4-6 12-5Q6-4 1 2L-1 2Q-5-3-12-4Z">
+        <animate attributeName="d" dur="2.9s" repeatCount="indefinite"
+          keyTimes="0;.12;.25;.37;.51;.69;1"
+          values="M-12-4Q-5-6 0 0Q4-6 12-5Q6-4 1 2L-1 2Q-5-3-12-4Z;
+                  M-11 4Q-5-2 0 0Q6-2 11 4Q5 1 1 2L-1 2Q-6 1-11 4Z;
+                  M-9-8Q-4-7 0 0Q4-7 9-8Q5-5 1 2L-1 2Q-5-5-9-8Z;
+                  M-11 5Q-5-1 0 0Q6-1 11 5Q6 1 1 2L-1 2Q-6 1-11 5Z;
+                  M-11-5Q-4-6 0 0Q5-7 10-6Q6-4 1 2L-1 2Q-6-4-11-5Z;
+                  M-12-4Q-5-6 0 0Q4-6 12-5Q6-4 1 2L-1 2Q-5-3-12-4Z;
+                  M-12-4Q-5-6 0 0Q4-6 12-5Q6-4 1 2L-1 2Q-5-3-12-4Z"/>
+      </path>
+    </g>
+  </defs>
+  <g>
+    <animateMotion path="M200 22 C168 75 104 39 57 134" dur="19s" begin="-6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.1;.77;.92;1" dur="19s" begin="-6s" repeatCount="indefinite"/>
+    <use href="#gull"/>
+    <g transform="translate(24 -12) scale(.73)">
+      <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;7 -5;2 3;0 0" dur="6.3s" repeatCount="indefinite"/>
+      <use href="#gull"/>
+    </g>
+    <g transform="translate(-17 -19) scale(.58)">
+      <animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;3 5;-6 -3;0 0" dur="5.1s" repeatCount="indefinite"/>
+      <use href="#gull"/>
+    </g>
+  </g>
+</svg>

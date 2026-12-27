@@ -90,6 +90,54 @@
   32% { transform: scaleX(1.13); opacity: .45; }
   82% { transform: scaleX(.9); opacity: .85; }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .map-ambience::before {
+    content: "";
+    position: absolute;
+    left: 68.441%; top: 44.43%;
+    width: 16.477%; height: 15.547%;
+    background: url("/fx/gulls.svg") center / 100% 100% no-repeat;
+  }
+  .starlight, .firefly {
+    display: block;
+    position: absolute;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .starlight {
+    background: radial-gradient(circle, #fff 4%, #fffdddbd 18%, transparent 64%);
+    animation: glint ease-in-out infinite;
+  }
+  .starlight::after {
+    content: "";
+    position: absolute;
+    inset: -12% 4%;
+    background: #fffef5;
+    clip-path: polygon(50% 0,58% 41%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 41%);
+  }
+  .firefly {
+    border-radius: 50%;
+    background: #ffffaf;
+    box-shadow: 0 0 3px 1px #ffe949, 0 0 7px 3px #f4ec4c6e;
+    animation: firefly-drift ease-in-out infinite;
+  }
+  .firefly:nth-child(odd) { animation-direction: reverse; }
+}
+@keyframes glint {
+  0%, 39%, 100% { opacity: 0; transform: scale(.35) rotate(-14deg); }
+  13% { opacity: 1; transform: scale(1) rotate(0); }
+  32% { opacity: .08; transform: scale(.62) rotate(14deg); }
+}
+@keyframes firefly-drift {
+  0%, 75%, 100% { opacity: 0; }
+  0% { transform: translate(-4px, 7px); }
+  18% { opacity: .82; transform: translate(4px, -2px); }
+  32% { opacity: .28; }
+  46% { opacity: .94; transform: translate(9px, 1px); }
+  76%, 100% { transform: translate(12px, -11px); }
+}
 @media (prefers-reduced-motion: reduce) {
   .sky-sprite { animation: none; margin: 0; }
   .sky-sprite[data-sky] { margin: 0; }

@@ -6,6 +6,17 @@ import { carPose, RAIL_ROUTES, TRAIN_SLICES } from "./train.js";
 import { destinations, geography, languages, languageForPath, local, mobileRoute, normalizeLanguage, routeFor } from "./places.js";
 import { privacy } from "./copy.js";
 
+test("desktop and mobile share the horn cursor and a crest-free heading", () => {
+  const source = file => readFileSync(new URL(file, import.meta.url), "utf8");
+  const markup = source("./index.html");
+  const style = source("./style.css") + source("./mobile.css");
+  assert.doesNotMatch(markup + style, /(?:crest|hoof)\.svg/);
+  assert.match(style, /url\("\/fx\/horn\.svg"\) 3 3/);
+  assert.match(source("./fx/horn.svg"), /viewBox="0 0 34 34"/);
+  assert.match(source("./fx-air-sea.css"), /prefers-reduced-motion: no-preference[\s\S]*gulls\.svg/);
+  assert.match(source("./fx/gulls.svg"), /<animateMotion /);
+});
+
 test("the eight language routes and pocket guides agree", () => {
   assert.deepEqual(Object.keys(languages), ["zh","fz","en","ja","ko","de","fr","it"]);
   assert.equal(normalizeLanguage("unknown"), "zh");

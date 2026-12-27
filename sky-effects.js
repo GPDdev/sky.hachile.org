@@ -124,6 +124,38 @@ function liftSky(shape, base, pixels) {
   return sprite;
 }
 
+// Anchor the small light effects to the painted features, before map scaling.
+function addLights(ambience) {
+  function light(kind, x, y, size, period, delay) {
+    const node = document.createElement("span");
+    node.className = kind;
+    node.style.left = (x / WIDTH * 100) + "%";
+    node.style.top = (y / HEIGHT * 100) + "%";
+    node.style.width = size + "px";
+    node.style.animationDuration = period + "s";
+    node.style.animationDelay = -delay + "s";
+    ambience.append(node);
+  }
+
+  // Moon and constellations, the Crystal Empire, Canterlot and Twilight's castle.
+  for (const point of [
+    [99, 24, 21, 5.1, 2.8], [124, 44, 17, 6.3, 1.1],
+    [267, 71, 13, 4.7, 3.1], [310, 56, 18, 6.4, 2.5],
+    [340, 45, 13, 5.3, 1.6], [393, 48, 21, 7.2, 5.4],
+    [631, 141, 27, 6.6, 1.3], [619, 173, 13, 6.6, .8], [644, 181, 12, 6.6, .4],
+    [617, 421, 16, 8.3, 5.7], [527, 473, 22, 7.4, 3.6],
+  ]) light("starlight", ...point);
+
+  // Stagger the lights so only a few fireflies appear in each clearing at once.
+  const clearings = [[880, 476], [594, 631], [1041, 902], [1086, 855]];
+  clearings.forEach(([x, y], group) => {
+    for (let i = 0; i < 5; i++) {
+      light("firefly", x + (i - 2) * 11, y + (i * 13 % 21) - 8, 4 + i % 2,
+        5.8 + i * .56, (i * 1.9 + group * 2.3) % 7);
+    }
+  });
+}
+
 export async function startSky() {
   const world = document.querySelector(".map-world");
   const ambience = world?.querySelector(".map-ambience");
@@ -147,6 +179,7 @@ export async function startSky() {
   display.className = "sky-detail-map";
   display.setAttribute("aria-hidden", "true");
   world.insertBefore(display, ambience);
+  addLights(ambience);
   const rainbow = document.createElement("span");
   rainbow.className = "rainbow-streams";
   ambience.prepend(...sprites, rainbow);

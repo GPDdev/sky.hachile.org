@@ -4,8 +4,7 @@
 .mobile .masthead, .mobile .player, .mobile .credits {
   position: static; margin: 0 auto 18px; width: min(100%,510px);
 }
-.mobile .masthead img { display: block; }
-.mobile .masthead { padding: 13px 12px 13px 7px; }
+.mobile .masthead { padding: 13px 22px; }
 .mobile .masthead h1 { font-size: clamp(17px,4.8vw,25px); }
 .mobile .hint { font-size: 13px; }
 .mobile .language { top: max(14px,env(safe-area-inset-top)); }
@@ -24,7 +23,6 @@ button.route::after { content: "›"; font-size: 30px; }
 @media (max-width: 600px) {
   .sheet { max-height: 90dvh; }
   .sheet-head { padding: 19px 56px 18px 19px; }
-  .sheet-head::before { display: none; }
   .sheet-body { padding: 20px 14px; }
   .groups { grid-template-columns: 1fr; }
   .contact-grid :is(a,button) { flex-wrap: wrap; padding: 11px; }
